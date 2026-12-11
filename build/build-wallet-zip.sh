@@ -663,6 +663,38 @@ if [ "${FIRMWARE}" = "xbt" ]; then
         || die "could not compile the Spanish catalog"
 fi
 
+# SeedSigner 0.8.8 and later work out their version (Settings > Version, the
+# opening screen) from git, and on SeedSigner OS from a version.json its image
+# build writes with tools/write_versionfile.py. Neither git nor a shell exists
+# in the browser, so this writes that same file, from the pin: the release tag
+# (or the short commit for an override), the repo owner, the commit and its
+# date. The worker hands it to the wallet's Version class at boot.
+if [ -f "${UPSTREAM_SRC}/tools/write_versionfile.py" ]; then
+    if [ "${OVERRIDDEN}" = "yes" ]; then
+        VJ_NAME="$(git -C "${UPSTREAM_SRC}" rev-parse --short=7 HEAD)"
+    else
+        VJ_NAME="$(upstream_field tag)"
+    fi
+    VJ_NAME="${VJ_NAME}" VJ_REPO="${UPSTREAM_REPO}" VJ_COMMIT="${UPSTREAM_COMMIT}" \
+    python3 - "${UPSTREAM_SRC}/src/seedsigner/version.json" <<'PYEOF' || die "could not write version.json"
+import json, os, re, sys
+from datetime import datetime, timezone
+name = os.environ["VJ_NAME"]
+if not name.startswith("v") and "." in name and name.split(".")[0].isnumeric():
+    name = "v" + name          # as SeedSigner's own version.json does for release tags
+m = re.search(r"github\.com[/:]([^/]+)/", os.environ["VJ_REPO"])
+data = {
+    "name": name,
+    "fork": m.group(1) if m else "local",
+    "short_commit_hash": os.environ["VJ_COMMIT"][:7],
+    "timestamp": datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), timezone.utc).isoformat(),
+}
+with open(sys.argv[1], "w") as f:
+    json.dump(data, f, indent=4, sort_keys=True)
+PYEOF
+    step "version.json: $(tr -d '\n ' < "${UPSTREAM_SRC}/src/seedsigner/version.json")"
+fi
+
 # .git was only needed for the checkout and the date above. Removing it now
 # keeps it out of the staged tree by construction rather than by filtering.
 rm -rf -- "${UPSTREAM_SRC}/.git"

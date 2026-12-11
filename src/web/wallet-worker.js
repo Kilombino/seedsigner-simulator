@@ -331,6 +331,37 @@ subprocess.call = _failed_call
 for _name in ("run", "check_call", "check_output", "Popen"):
     setattr(subprocess, _name, _no_such_binary)
 
+# os.popen() is a shell, and a shell whose command is not installed prints
+# nothing on stdout. SeedSigner 0.8.8's version lookup reads git that way and
+# has no try/except around it, so an exception here ended boot in an error.
+import io as _io, os as _os
+
+def _empty_shell(*args, **kwargs):
+    return _io.StringIO("")
+
+_os.popen = _empty_shell
+
+# SeedSigner 0.8.8+ reads its version from version.json only on SeedSigner OS,
+# and from git everywhere else. There is no git here, so the build writes the
+# same version.json a SeedSigner OS image carries (see build-wallet-zip.sh) and
+# it is handed to the Version class directly. Older firmwares have neither.
+try:
+    import json as _json
+    from datetime import datetime as _dt
+    from seedsigner.helpers.version import Version as _Version, VersionUtils as _VU
+    with open(_VU._get_version_file_path()) as _f:
+        _vj = _json.load(_f)
+    _v = _Version.__new__(_Version)
+    _v._version_name = _vj.get(_VU.VERSIONFILE_ATTR__NAME)
+    _v._version_fork = _vj.get(_VU.VERSIONFILE_ATTR__FORK)
+    _v._short_commit_hash = _vj.get(_VU.VERSIONFILE_ATTR__SHORT_COMMIT_HASH)
+    _ts = _vj.get(_VU.VERSIONFILE_ATTR__TIMESTAMP)
+    _v._version_timestamp = _dt.fromisoformat(_ts) if _ts else None
+    _Version._instance = _v
+    js_log(f"version.json: {_v._version_name} ({_v._version_fork} {_v._short_commit_hash})")
+except (ImportError, OSError):
+    pass
+
 # --- draw to the page instead of a panel -------------------------------------
 import browser_display
 

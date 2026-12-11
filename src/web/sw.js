@@ -17,7 +17,7 @@
  * blocks inside SeedSigner's controller loop and SharedArrayBuffer is the only
  * channel that can reach it.
  */
-const VERSION = "sim-v13-xbt";
+const VERSION = "sim-v14-xbt";
 const CACHE = "seedsignersim-" + VERSION;
 
 // Small enough to fetch up front so a first-run offline load still works.

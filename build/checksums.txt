@@ -42,25 +42,26 @@
 #
 #     curl -sL https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz | tar xzO package/dist/jsQR.js | sha256sum
 
-175204d90723138f936e280500e8498ecb4cb17e17e4661e0a3e3af3823c8ec5  src/shims/browser_camera.py
+2425be60c38f732908b468feb5c7984cea8255047bac37a15a0321b6084dd5c9  src/shims/browser_camera.py
 09f9ae5c73128719261d757ff5184e79912158ceb21dc650e11243da093644f3  src/shims/browser_display.py
 2e1b0500e002f33684e9187a9c3d2752f526ce6e78f0e02feea238e92c0dee5b  src/shims/browser_qr.py
+e8ab1c28e34e08936b3702f466ed8ad10674634727b065a8e41da63aadaba601  src/web/.well-known/assetlinks.json
 0243ccf633097906b763839cd4b2d9f92fccd042bac1fd11ee7be60f31e78687  src/web/apple-touch-icon.png
 1ebb8267bb112587c9739a7f30fd9197c3e0137a0fcd4677f6a8677b6fa307f5  src/web/icon-192.png
 2c740b578143c67bbca1f950c33fe62d2a06fd22d5c0a7adf58348dc648e09bf  src/web/icon-512.png
-6d80f38a10e12d778a000ecea1c1036fe3075a708559d56b8bbf8e4678e470bc  src/web/index.html
+64138fb9b24b01c9b0bb6f0151b103c2261be72f1c6bee0467566e85aaa7382d  src/web/index.html
 bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859  src/web/jsQR.js
 2e84bdc9ea48e5be912aaf9adf59868102ec4851be790bfe7c6cba006b419ac4  src/web/manifest.json
 75d7bbeb31dfd951e2d2dcd768f0c42e54faaf10d4fd23f1fa4c50e99abbdc10  src/web/qr-encode.js
 3dd46440d54d69f729d968fa590b4358172cddcda40248a2dc3cde5ffb4b937b  src/web/seedsigner-device.js
 e2218a5077ec5640f14f6d4e43a104be7fdf2b1da28f1f318769b7233b02d5e8  src/web/signet-coordinator.js
-c2165a719265ede7e6fd6195d6950f1c6c99bc01aef78431c6d4b0c1f8a825a3  src/web/sw.js
+d6846bfc3e5e2dc72a14c96d0c3bf55f52ca595aafa7d1f59689dd7a47dc9298  src/web/sw.js
 8ebcff9584adbbeb8d60ff6d1075e11c2dbc2d8546523cbaef031eaed44dd3c6  src/web/ur-decode.js
-e904431719d48c07b0f0b203ef9218b0482c03e1c658a03e4fa2f829b323a13d  src/web/wallet-camera.js
+8437670ea6835b896d93ed76c6a4ec16878ba1d0ebe253eee77e295536036c6d  src/web/wallet-camera.js
 31353308f7ae62967fa4ac63da72de8fca1553e2fd3c815281f7d47487abf15c  src/web/wallet-cards.js
-af5c905725f32115646b9ba50d1d1fca7812f726ccb50b45c470ba816bf1a4ec  src/web/wallet-tutorial.js
-8ca3f7f59fd74d739615aa4eaa998535d21a6a199076c5b5175f88f4c639ad40  src/web/wallet-worker.js
-ed82dcb9f1a1699ffa0a3fd6599bb0f83b35f53843e6c0681dec6d46d337361e  src/web/wallet.html
+adc469f1e6758d2170c7996a2a879d456d6d6790a0195f2119abb2f0636ef4e9  src/web/wallet-tutorial.js
+285862e96c552f798367716e9beec557722194f229e4f4872eacbd187ac01574  src/web/wallet-worker.js
+f3c1c361b94f53c52da84d5f066710101f897e5e80ca563b5c42be7477d4f890  src/web/wallet.html
 
 # The stand-in packages, which build/build-wallet-zip.sh copies out of the working
 # tree and into a wallet zip whole. Every other input to that zip is pinned by a
