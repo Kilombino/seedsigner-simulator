@@ -166,7 +166,30 @@ de newtonick (mantenedor principal de SeedSigner), te guía en uno o dos minutos
 una transacción de prueba con una seed desechable y la página comprueba que la firma de
 tu dispositivo es exactamente la esperada. Funciona también con Krux y Specter DIY, y todo
 ocurre en tu navegador.</p>
+<p><a href="https://testqrs.com/" rel="noopener">testqrs.com</a> (<em>SeedSigner test
+data</em>) hace esa misma comprobación con una clave de prueba aleatoria, nueva cada
+vez, de modo que un dispositivo manipulado no puede reconocer que lo están examinando.
+En «Check my SeedSigner» escaneas la transacción de prueba, cargas la seed y el
+descriptor que te muestra la página, firmas, y la página lee con tu cámara la firma
+del dispositivo y la compara con la que debería salir. Tu seed real no interviene y
+nada de la prueba sale del navegador.</p>
+<p class="muted">Si tu dispositivo lleva SeedSigner BTC (XBT), apaga antes el modo XBT
+en Ajustes: con el sighash <code>0x21</code> la firma es otra y no coincidiría con la
+esperada, sin que eso indique manipulación.</p>
 <p class="muted">Usa siempre una seed desechable para la prueba, nunca la de tus fondos.</p>
+
+<h2>Datos de prueba para practicar</h2>
+<p>La misma <a href="https://testqrs.com/" rel="noopener">testqrs.com</a> sirve, en QR
+listos para escanear, los datos falsos que hacen falta para recorrer los cuatro flujos
+del dispositivo: firmar una transacción (el QR animado que mostraría Sparrow), cargar
+una seed desde su SeedQR, verificar una dirección y firmar un mensaje. Cada uno trae la
+ruta de menú a seguir y, si quieres verlo, el texto en claro de lo que hay dentro.</p>
+<p>Valen igual para este simulador que para un aparato real: abre testqrs.com en el
+móvil o en otra pantalla y ponla delante de la webcam cuando el simulador pida
+escanear. Es la forma de practicar sin escribir ni fabricar ninguna seed tuya.</p>
+<p class="muted">Son claves de demostración públicas y transacciones que no existen en
+ninguna cadena: nunca las uses con bitcoin de verdad. Código abierto en
+<a href="https://github.com/kdmukAI-bot/btc-datagen" rel="noopener">github.com/kdmukAI-bot/btc-datagen</a>.</p>
 
 <h2>Si el simulador no arranca</h2>
 <p>Necesita servirse con <code>Cross-Origin-Opener-Policy: same-origin</code>
